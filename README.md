@@ -81,6 +81,31 @@ media-field/
 也可以不用 Actions：Settings → Pages → Source 选 **Deploy from a branch** → `main` / `/ (root)`。
 （`.nojekyll` 已就位，避免 Jekyll 处理静态资源出错。）
 
+### 推送命令
+
+若你的网络可直接访问 GitHub：
+
+```bash
+git remote add origin https://github.com/<用户名>/<仓库名>.git
+git push -u origin main
+```
+
+当前工作区已附带 MinGit 与打包好的仓库，在**能访问 github.com** 的环境里也可以：
+
+```powershell
+# 方式 A：用附带的 push 脚本（自动寻找 MinGit）
+powershell -ExecutionPolicy Bypass -File scripts/push_to_github.ps1 -RepoUrl https://github.com/<用户名>/<仓库名>.git
+
+# 方式 B：从 bundle 克隆后推送
+git clone media-field.bundle media-field-push
+cd media-field-push && git remote set-url origin https://github.com/<用户名>/<仓库名>.git && git push -u origin main
+```
+
+> 如果所在网络访问 `github.com:443` 超时（仅 `api.github.com` 可用），可以用
+> `python scripts/github_deploy.py --token <PAT> --repo <仓库名> --wait-pages`
+> 走 REST API 建仓/提交并开启 Pages，脚本会自动上传全部文件。
+> 若目标仓库已存在，脚本会在此基础上追加一个 commit。
+
 ## 五、设计与技术说明
 
 - **视觉**：近黑底色 + 骨白衬线 + 荧光黄绿强调；12 栏编辑网格；作品图 4:5 统一比例；颗粒噪点叠层制造胶片感。
