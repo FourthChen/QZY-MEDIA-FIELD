@@ -4,6 +4,9 @@ node_modules/
 tools/
 *.zip
 
+# 用户放入的原始素材
+raw/
+
 # 生成过程产物
 _gen/
 _gen/log_*.txt

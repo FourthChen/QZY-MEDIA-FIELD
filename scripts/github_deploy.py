@@ -145,6 +145,7 @@ def main() -> None:
     ap.add_argument("--message", default="feat: 媒介场 MEDIA FIELD 课程作品展示站")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-pages", action="store_true")
+    ap.add_argument("--wait-pages", action="store_true", help="推送后轮询 Pages/Actions 构建状态")
     args = ap.parse_args()
 
     files = collect_files()
@@ -212,15 +213,39 @@ def main() -> None:
         sys.exit(f"更新分支失败（{status}）：{body.get('message')}")
     print(f"已推送分支 {branch} @ {commit_sha[:8]}")
 
-    # 5) Pages
+    # 5) 开启 GitHub Pages（Actions 构建模式）
     if not args.skip_pages:
-        status, body = request("POST", f"/repos/{owner}/{repo}/pages", args.token, {
-            "source": {"branch": branch, "path": "/"}
-        })
-        if status in (200, 201):
-            print(f"GitHub Pages 已开启：{body.get('html_url')}")
+        status, body = request("POST", f"/repos/{owner}/{repo}/pages", args.token,
+                               {"build_type": "workflow"})
+        if status in (200, 201, 204):
+            print(f"GitHub Pages 已开启（Actions 构建）：{body.get('html_url', '')}")
+        elif status == 409:
+            print("GitHub Pages 已是开启状态。")
         else:
-            print(f"（Pages 未自动开启：{body.get('message')}；可在仓库 Settings → Pages 手动选择 GitHub Actions）")
+            # 回退：分支构建
+            status, body = request("POST", f"/repos/{owner}/{repo}/pages", args.token,
+                                   {"source": {"branch": branch, "path": "/"}})
+            if status in (200, 201):
+                print(f"GitHub Pages 已开启（分支构建）：{body.get('html_url')}")
+            else:
+                print(f"（Pages 未自动开启：{body.get('message')}；请到 Settings → Pages 手动开启）")
+
+        # 轮询部署状态（最多约 3 分钟）
+        if args.wait_pages:
+            print("等待 Pages 构建 …")
+            for _ in range(36):
+                time.sleep(5)
+                st, info = request("GET", f"/repos/{owner}/{repo}/pages", args.token)
+                if st == 200 and info.get("status") in ("built", "building"):
+                    print(f"  Pages 状态：{info.get('status')} → {info.get('html_url')}")
+                    if info.get("status") == "built":
+                        break
+                st2, runs = request("GET", f"/repos/{owner}/{repo}/actions/runs?per_page=1", args.token)
+                if st2 == 200 and runs.get("workflow_runs"):
+                    r = runs["workflow_runs"][0]
+                    print(f"  最新 Action：{r.get('name')} / {r.get('status')} / {r.get('conclusion')}")
+                    if r.get("status") == "completed":
+                        break
 
     print(f"\n仓库地址：https://github.com/{owner}/{repo}")
     print(f"站点地址（首次部署约需 1 分钟）：https://{owner}.github.io/{repo}/")
