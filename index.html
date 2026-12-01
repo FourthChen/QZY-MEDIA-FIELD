@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>媒介场 MEDIA FIELD — 数字媒体艺术专业 · 2026 课程作品展</title>
+<meta name="description" content="媒介场 MEDIA FIELD：数字媒体艺术专业 2026 课程作品展，收录三维与空间、动态影像、生成艺术、交互体验、视觉传达、游戏与虚拟六个方向的 12 件学生作品。">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="媒介场 MEDIA FIELD — 2026 课程作品展">
+<meta property="og:description" content="12 件课程作品，6 个方向，一次关于屏幕、身体与空间的排练。">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Crect x='7' y='7' width='12' height='12' fill='%23D8FF3E'/%3E%3Crect x='15' y='15' width='10' height='10' fill='none' stroke='%23EDE9E0' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExhibitionEvent",
+  "name": "媒介场 MEDIA FIELD — 数字媒体艺术专业 2026 课程作品展",
+  "description": "12 件课程作品，6 个方向，一次关于屏幕与身体的排练。",
+  "startDate": "2026-12-12",
+  "endDate": "2027-01-09",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "image": ["assets/img/og.jpg"],
+  "location": {
+    "@type": "Place",
+    "name": "白鹿美术学院 数字艺术中心 A 展厅",
+    "address": { "@type": "PostalAddress", "addressCountry": "CN" }
+  },
+  "organizer": { "@type": "Organization", "name": "媒介场 MEDIA FIELD" }
+}
+</script>
+</head>
+<body class="is-loading">
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="cursor" aria-hidden="true">
+  <span class="cursor__label"></span>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__meta">
+      <span>MEDIA FIELD</span>
+      <span>2026</span>
+    </div>
+    <div class="loader__count"><span id="loaderNum">00</span><small>%</small></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__line"><span>数字媒体艺术 · 课程作品展</span><span>正在布置展厅</span></div>
+  </div>
+</div>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" aria-label="回到首页">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span class="brand__text">媒介场<em>MEDIA FIELD</em></span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#prologue" data-nav>序</a>
+    <a href="#selected" data-nav>精选</a>
+    <a href="#works" data-nav>作品</a>
+    <a href="#curriculum" data-nav>课程</a>
+    <a href="#visit" data-nav>展览</a>
+  </nav>
+  <a class="head-cta" href="#visit">预约参观<span aria-hidden="true">↗</span></a>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-label="展览首页">
+    <canvas class="hero__canvas" id="field" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="hero__top">
+      <p class="hero__kicker reveal-fade">数字媒体艺术专业 <span>·</span> 2026 课程作品展</p>
+      <p class="hero__edition reveal-fade">VOL.01 — 屏幕、身体与空间</p>
+    </div>
+
+    <div class="hero__center">
+      <h1 class="hero__title">
+        <span class="ch" style="--i:0">媒</span><span class="ch" style="--i:1">介</span><span class="ch ch--outline" style="--i:2">场</span>
+      </h1>
+      <p class="hero__en"><span class="hero__en-line"></span><em>M</em>EDIA <em>F</em>IELD</p>
+    </div>
+
+    <div class="hero__bottom">
+      <dl class="hero__facts" id="heroFacts"></dl>
+      <a class="hero__scroll" href="#prologue" aria-label="向下滚动">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span>SCROLL</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>数字媒体艺术</span><i>◆</i><span>课程作品展</span><i>◆</i><span>2026</span><i>◆</i><span>12 WORKS</span><i>◆</i><span>6 DISCIPLINES</span><i>◆</i><span>MEDIA FIELD</span><i>◆</i><span>屏幕 · 身体 · 空间</span><i>◆</i>
+      <span>数字媒体艺术</span><i>◆</i><span>课程作品展</span><i>◆</i><span>2026</span><i>◆</i><span>12 WORKS</span><i>◆</i><span>6 DISCIPLINES</span><i>◆</i><span>MEDIA FIELD</span><i>◆</i><span>屏幕 · 身体 · 空间</span><i>◆</i>
+    </div>
+  </div>
+
+  <section class="section prologue" id="prologue">
+    <div class="section__head">
+      <p class="kicker" data-reveal>01 / 序 <em>PROLOGUE</em></p>
+    </div>
+    <div class="prologue__body" id="prologueBody">
+      <!-- rendered -->
+    </div>
+  </section>
+
+  <section class="section selected" id="selected">
+    <div class="section__head">
+      <p class="kicker" data-reveal>02 / 精选 <em>SELECTED</em></p>
+      <p class="section__note" data-reveal>从六个方向中挑出的四件作品，作为进入展厅的四个入口。</p>
+    </div>
+    <div class="selected__grid" id="selectedGrid"></div>
+  </section>
+
+  <section class="section works" id="works">
+    <div class="section__head">
+      <p class="kicker" data-reveal>03 / 作品 <em>WORKS</em></p>
+      <p class="section__note" data-reveal>共 12 件，按方向筛选。点击任意作品，展开完整信息。</p>
+    </div>
+    <div class="works__filters" id="filters" role="group" aria-label="按方向筛选作品"></div>
+    <div class="works__grid" id="worksGrid"></div>
+    <p class="works__empty" id="worksEmpty" hidden>该方向暂无作品。</p>
+  </section>
+
+  <section class="section curriculum" id="curriculum">
+    <div class="section__head">
+      <p class="kicker" data-reveal>04 / 课程 <em>CURRICULUM</em></p>
+      <p class="section__note" data-reveal>六个方向的教学切片，课程作业即作品。</p>
+    </div>
+    <ol class="curriculum__list" id="curriculumList"></ol>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="section__head">
+      <p class="kicker" data-reveal>05 / 展览 <em>VISIT</em></p>
+    </div>
+    <div class="visit__grid">
+      <figure class="visit__poster" data-reveal>
+        <img src="assets/img/works/huanxiang.webp" alt="展览海报：幻象标本" loading="lazy" width="1500" height="1875">
+        <figcaption>展览海报 / 视觉传达方向 · 顾南枝</figcaption>
+      </figure>
+      <div class="visit__info" id="visitInfo"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="credits">
+  <div class="site-foot__marque" aria-hidden="true">MEDIA FIELD <span>·</span> 媒介场</div>
+  <div class="site-foot__grid" id="creditsGrid"></div>
+  <div class="site-foot__base">
+    <p>© 2026 媒介场 MEDIA FIELD · 数字媒体艺术专业课程展</p>
+    <p class="site-foot__demo">本站为课程作品展示站点示例，作品、作者与展览信息均为虚构，可替换为真实素材。</p>
+    <a href="https://github.com/" id="repoLink" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+  <div class="overlay__scrim" data-close></div>
+  <div class="overlay__panel" role="document">
+    <header class="overlay__bar">
+      <span class="overlay__idx" id="ovIndex">01 / 12</span>
+      <span class="overlay__cat" id="ovCat">三维与空间</span>
+      <button class="overlay__close" type="button" data-close>关闭 <kbd>ESC</kbd></button>
+    </header>
+    <div class="overlay__scroll">
+      <div class="overlay__body">
+        <figure class="overlay__media">
+          <img id="ovImg" alt="" width="1500" height="1875">
+          <figcaption id="ovCaption"></figcaption>
+        </figure>
+        <div class="overlay__info">
+          <p class="overlay__en" id="ovTitleEn"></p>
+          <h2 class="overlay__title" id="ovTitle"></h2>
+          <p class="overlay__statement" id="ovStatement"></p>
+          <dl class="overlay__meta" id="ovMeta"></dl>
+          <div class="overlay__tags" id="ovTags"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="overlay__nav" aria-label="作品切换">
+      <button type="button" id="ovPrev"><span aria-hidden="true">←</span> 上一件</button>
+      <button type="button" id="ovNext">下一件 <span aria-hidden="true">→</span></button>
+    </nav>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    .hero { background: #0b0b0c url("assets/img/hero-poster.jpg") center / cover no-repeat; }
+    .loader { display: none; }
+    body.is-loading { overflow: auto; }
+    .hero__title .ch { transform: none; opacity: 1; }
+    .hero__en, .hero__facts { opacity: 1; transform: none; }
+  </style>
+  <p style="padding:2rem;color:#EDE9E0;background:#0B0B0C">本站需要启用 JavaScript 以浏览作品。</p>
+</noscript>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/flowfield.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
