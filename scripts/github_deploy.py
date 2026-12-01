@@ -139,8 +139,8 @@ def get_head(token: str, owner: str, repo: str) -> tuple[str | None, str]:
 def main() -> None:
     ap = argparse.ArgumentParser(description="通过 GitHub API 创建仓库并推送静态站点")
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN"))
-    ap.add_argument("--repo", default="media-field")
-    ap.add_argument("--owner", default=None)
+    ap.add_argument("--repo", default="QZY-MEDIA-FIELD")
+    ap.add_argument("--owner", default="FourthChen")
     ap.add_argument("--private", action="store_true")
     ap.add_argument("--message", default="feat: 媒介场 MEDIA FIELD 课程作品展示站")
     ap.add_argument("--dry-run", action="store_true")
@@ -194,7 +194,15 @@ def main() -> None:
 
     # 3) commit
     print("创建 commit …")
-    commit_body = {"message": args.message, "tree": tree_sha}
+    status, me = request("GET", "/user", args.token)
+    login = me.get("login", owner) if status == 200 else owner
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    commit_body = {
+        "message": args.message,
+        "tree": tree_sha,
+        "author": {"name": login, "email": f"{login}@users.noreply.github.com", "date": now},
+        "committer": {"name": login, "email": f"{login}@users.noreply.github.com", "date": now},
+    }
     if head:
         commit_body["parents"] = [head]
     status, body = request("POST", f"/repos/{owner}/{repo}/git/commits", args.token, commit_body)

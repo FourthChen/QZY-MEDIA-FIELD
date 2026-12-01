@@ -2,6 +2,8 @@
 
 > 数字媒体艺术专业 · 2026 课程作品展 —— 一个用于展示数媒学生课程作品的静态网站。
 
+**在线地址**：<https://fourthchen.github.io/QZY-MEDIA-FIELD/> ｜ **仓库**：<https://github.com/FourthChen/QZY-MEDIA-FIELD>
+
 暗色展厅式的视觉语言：超大中文标题、实时 Canvas 粒子流场、编辑式非对称画廊、可分享的作品详情浮层。
 **纯静态、零构建、零外部依赖**（字体本地子集化、图片本地存放），可直接部署到 GitHub Pages。
 
